@@ -12,6 +12,13 @@ Una tanda de CI falla si hay commits que tocan `backend/src/` o
 `backend/tests/changelogAlDia.test.js`), salvo que el commit lleve
 `[skip changelog]` en el mensaje.
 
+## Dependencias — Avisos altos de ws, engine.io y wrangler (2026-12-11)
+
+### Cambiado
+- **Backend** (solo `package-lock.json`): `engine.io` 6.6.11 → 6.6.13, `socket.io-adapter` 2.5.8 → 2.5.9 y `ws` 8.21.1 → 8.23.2. Cierra tres avisos altos de DoS remoto sin autenticación en Socket.IO (GHSA-v775-f652-7rv6, GHSA-c8pq-854x-25q2, GHSA-37g9-w4hg-h9qr), que tumbaron la auditoría semanal del 2026-12-08. `socket.io` sigue en 4.8.4.
+- **Frontend**: override `ws` ^8.23.0 (`engine.io-client` 6.6.8 aún fija ~8.21; en el navegador se usa el WebSocket nativo), `wrangler` 4.165.0 → 4.173.1 (su `miniflare` traía el mismo `ws`) y `cross-spawn` 7.0.6 → 7.1.2 vía eslint (avisos solo de Windows). El frontend queda con 0 avisos. No se usó `npm audit fix --force`: proponía bajar `socket.io-client` a 4.2.0.
+- Pendiente, sin romper el gate: dos avisos moderados de `minimatch` vía `nodemon` (solo desarrollo).
+
 ## Ciclo 24 — El login presenta a WeedTown (2026-11-26)
 
 ### Añadido
