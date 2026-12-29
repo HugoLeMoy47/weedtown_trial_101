@@ -30,38 +30,19 @@ jobs:
     env:
       CRON_SECRET: ${{ secrets.CRON_SECRET }}
       BACKEND_URL: ${{ secrets.BACKEND_URL }}
+    timeout-minutes: 60
     steps:
+      # Solo el script de la llamada con reintento (.github/scripts/llamar-interno.sh).
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: .github/scripts
+
       - name: Llamar al backend
-        run: |
-          if [ -z "$CRON_SECRET" ] || [ -z "$BACKEND_URL" ]; then
-            echo "::notice::Faltan los secretos CRON_SECRET y/o BACKEND_URL: no se llamó al backend. Ver el encabezado de este workflow."
-            exit 0
-          fi
-          # --max-time alto: el backend gratuito de Render tarda en despertar.
-          codigo=$(curl -sS --max-time 120 -o respuesta.json -w "%{http_code}" -X POST \
-            -H "x-cron-secret: $CRON_SECRET" "${BACKEND_URL%/}/api/interno/avisos-diarios")
-          echo "HTTP $codigo"
-          cat respuesta.json; echo
-          if [ "$codigo" != "200" ]; then
-            echo "::error::El backend respondió $codigo"
-            exit 1
-          fi
+        run: bash .github/scripts/llamar-interno.sh /api/interno/avisos-diarios
 
       # B8. El saludo a quien lleva 21 días sin entrar y activó «Mensajes de la comunidad».
       # Mientras esa finalidad siga como «próximamente» nadie puede activarla: responde 200
       # con cero candidatas. Corre aunque el paso anterior haya fallado.
       - name: Mensajes de la comunidad
         if: always()
-        run: |
-          if [ -z "$CRON_SECRET" ] || [ -z "$BACKEND_URL" ]; then
-            echo "::notice::Faltan los secretos CRON_SECRET y/o BACKEND_URL: no se llamó al backend."
-            exit 0
-          fi
-          codigo=$(curl -sS --max-time 120 -o respuesta-comunidad.json -w "%{http_code}" -X POST \
-            -H "x-cron-secret: $CRON_SECRET" "${BACKEND_URL%/}/api/interno/mensajes-comunitarios")
-          echo "HTTP $codigo"
-          cat respuesta-comunidad.json; echo
-          if [ "$codigo" != "200" ]; then
-            echo "::error::El backend respondió $codigo"
-            exit 1
-          fi
+        run: bash .github/scripts/llamar-interno.sh /api/interno/mensajes-comunitarios
