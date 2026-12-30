@@ -12,6 +12,11 @@ Una tanda de CI falla si hay commits que tocan `backend/src/` o
 `backend/tests/changelogAlDia.test.js`), salvo que el commit lleve
 `[skip changelog]` en el mensaje.
 
+## Límites por IP — identificar a la persona y no al proxy (2026-12-30)
+
+### Corregido
+- **Backend**: en Render, `req.ip` era un proxy intermedio, así que los límites por IP se repartían en varios contadores compartidos entre personas. `src/middlewares/ipCliente.js` toma `CF-Connecting-IP` solo cuando `RENDER=true`. Prueba en `backend/tests/ipCliente.test.js`.
+
 ## Avisos diarios — reintento ante 429/503 (2026-12-29)
 
 ### Corregido
