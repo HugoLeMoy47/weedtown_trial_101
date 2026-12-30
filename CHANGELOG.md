@@ -12,6 +12,11 @@ Una tanda de CI falla si hay commits que tocan `backend/src/` o
 `backend/tests/changelogAlDia.test.js`), salvo que el commit lleve
 `[skip changelog]` en el mensaje.
 
+## Avisos diarios — reintento ante 429/503 (2026-12-29)
+
+### Corregido
+- **CI** (`avisos-diarios.yml`): los dos pasos que llaman al backend reintentan hasta 3 veces ante 429, 502, 503, 504 o fallo de red, con `Retry-After` si viene y, si no, 60 s y 120 s. La lógica vive en `.github/scripts/llamar-interno.sh`, con prueba en `backend/tests/avisosReintento.test.js`. Los fallos del 18-dic (503) y 27-dic (429) los respondió el borde de Render/Cloudflare, no los límites de la aplicación; por eso no se tocó el backend ni se agregó otro secreto.
+
 ## Dependencias — Avisos altos de ws, engine.io y wrangler (2026-12-11)
 
 ### Cambiado
