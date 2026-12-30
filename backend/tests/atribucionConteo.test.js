@@ -87,6 +87,15 @@ module.exports = async function run() {
     check('y hay UNA sola fila por día y resultado (el ON CONFLICT hace su trabajo)',
       filasHoy === 1, `(hay ${filasHoy})`);
 
+    const uRe = await mkUser('re');
+    antes = await foto();
+    const rRe = await call('POST', '/api/auth/attribution', { tok: token(uRe.id), body: { ref: 'reactivacion' } });
+    despues = await foto();
+    check('ref=reactivacion cuenta en su propio escalón y no como sin_invitador',
+      rRe.status === 204 && delta(antes, despues, RESULTADOS.REACTIVACION) === 1 &&
+      delta(antes, despues, RESULTADOS.SIN_INVITADOR) === 0,
+      `(status ${rRe.status})`);
+
     antes = await foto();
     // "ab" tiene forma inválida (mínimo 3): pasa el filtro de ref pero no el de handle.
     const r4 = await call('POST', '/api/auth/attribution', { tok: tokA, body: { ref: 'perfil', invitadoPor: 'ab' } }); // 4/5

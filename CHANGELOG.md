@@ -17,6 +17,11 @@ Una tanda de CI falla si hay commits que tocan `backend/src/` o
 ### Corregido
 - **CI** (`avisos-diarios.yml`): los dos pasos que llaman al backend reintentan hasta 3 veces ante 429, 502, 503, 504 o fallo de red, con `Retry-After` si viene y, si no, 60 s y 120 s. La lógica vive en `.github/scripts/llamar-interno.sh`, con prueba en `backend/tests/avisosReintento.test.js`. Los fallos del 18-dic (503) y 27-dic (429) los respondió el borde de Render/Cloudflare, no los límites de la aplicación; por eso no se tocó el backend ni se agregó otro secreto.
 
+## Reactivación — Origen «reactivacion» en el alta (2026-12-30)
+
+### Añadido
+- **`ref=reactivacion`** (`authRoutes.js`, `atribucion.js`, `lib/attribution.js`): las altas que llegan por la campaña única a la base de la app anterior se cuentan en su propio escalón, visible en el panel de Indicadores. Sin migración y sin identidades. `/login?ref=reactivacion` abre en «Crear cuenta».
+
 ## Dependencias — Avisos altos de ws, engine.io y wrangler (2026-12-11)
 
 ### Cambiado

@@ -28,6 +28,9 @@ const RESULTADOS = {
   // invitador (un posteo público, un enlace directo). Cuenta como llegada
   // atribuible al canal, pero no incrementa el contador de nadie.
   SIN_INVITADOR: 'sin_invitador',
+  // Alta que llegó por la campaña de reactivación (`ref=reactivacion`). Se
+  // cuenta aparte; no incrementa el contador de nadie.
+  REACTIVACION: 'reactivacion',
   // ref=perfil pero el handle que traía no tiene forma de handle. Un enlace
   // manipulado o una versión vieja del cliente.
   HANDLE_MAL_FORMADO: 'handle_mal_formado',
