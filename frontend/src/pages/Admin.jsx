@@ -480,6 +480,7 @@ const ETIQUETAS_ATRIBUCION = {
   ref_no_valido: 'Sin origen reconocible',
   fuera_de_ventana: 'Cuenta ya no era nueva',
   sin_invitador: 'Llegó por un CTA sin invitador',
+  reactivacion: 'Llegó por la campaña de reactivación',
   handle_mal_formado: 'Enlace con handle inválido',
   auto_invitacion: 'Se invitó a sí misma',
   enlace_sin_destino: 'El enlace no resolvió a nadie',

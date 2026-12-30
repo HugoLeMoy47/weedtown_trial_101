@@ -81,7 +81,8 @@ const Login = () => {
   // 0 = Entrar, 1 = Crear cuenta. Los tres métodos viven debajo, en el mismo
   // orden, en ambas pestañas — lo que cambia es la intención declarada
   // (HU-ACC-002): desde "Entrar" ningún método invita a darse de alta.
-  const [tab, setTab] = useState(0);
+  // Quien llega de la campaña de reactivación no tiene cuenta aquí: abre en «Crear cuenta».
+  const [tab, setTab] = useState(refParam === 'reactivacion' ? 1 : 0);
   const esAlta = tab === 1;
 
   const [termsAccepted, setTermsAccepted] = useState(false);

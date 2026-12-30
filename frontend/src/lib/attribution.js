@@ -15,7 +15,7 @@ import api from '../services/api';
 import { esRutaInterna } from './rutaInterna';
 import { invitadorDeNext } from './invitador';
 
-const REF_WHITELIST = ['post', 'perfil', 'directo'];
+const REF_WHITELIST = ['post', 'perfil', 'directo', 'reactivacion'];
 const REF_KEY = 'weedtown_pending_ref';
 const NEXT_KEY = 'weedtown_pending_next';
 // 11A: quién compartió el enlace. Se guarda aparte de NEXT_KEY porque

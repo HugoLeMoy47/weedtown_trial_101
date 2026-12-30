@@ -269,7 +269,7 @@ router.get('/me', requireAuth, async (req, res) => {
 // base, solo se escribe una línea en logger.js. Puramente observacional
 // (criterio 5): nunca decide autorización, así que un valor no reconocido o
 // una llamada fuera de ventana simplemente no deja rastro, sin error.
-const REF_WHITELIST = ['post', 'perfil', 'directo'];
+const REF_WHITELIST = ['post', 'perfil', 'directo', 'reactivacion'];
 // Ventana desde la creación de la cuenta dentro de la que se acepta la
 // atribución. El frontend solo llama a este endpoint cuando el propio
 // backend acaba de marcar la sesión como alta nueva (?isNew=1 o el `isNew`
@@ -356,7 +356,10 @@ router.post('/attribution', requireAuth, attributionLimiter, async (req, res) =>
     log('alta_atribuida', { ref, requestId: req.id });
 
     const invitadoPor = typeof req.body?.invitadoPor === 'string' ? normalizarHandle(req.body.invitadoPor) : null;
-    if (ref !== 'perfil' || !invitadoPor) {
+    if (ref === 'reactivacion') {
+      // Campaña única a la base de la app anterior. Escalón propio para medirla.
+      await registrar(RESULTADOS.REACTIVACION, req.id);
+    } else if (ref !== 'perfil' || !invitadoPor) {
       // Llegó por un CTA sin invitador (un posteo público, un enlace directo).
       // Es una atribución de canal válida; no incrementa el contador de nadie.
       await registrar(RESULTADOS.SIN_INVITADOR, req.id);
