@@ -9,6 +9,7 @@ const swaggerUi = require('swagger-ui-express');
 const swaggerDocument = require('./swagger.json');
 const { errorHandler } = require('./src/middlewares/errorHandler');
 const { requestId } = require('./src/middlewares/requestId');
+const { ipCliente } = require('./src/middlewares/ipCliente');
 const { log } = require('./src/lib/logger');
 
 const { allowedOrigins } = require('./src/lib/allowedOrigins');
@@ -61,8 +62,10 @@ function avisarBaseDeDatos() {
 avisarBaseDeDatos();
 
 const app = express();
-// Necesario para que el rate limit identifique la IP real detrás de un proxy (deploy)
+// Necesario para que el rate limit identifique la IP real detrás de un proxy (deploy).
+// En Render no basta con esto: ver src/middlewares/ipCliente.js.
 app.set('trust proxy', 1);
+app.use(ipCliente);
 app.disable('x-powered-by');
 
 // Headers de seguridad. CORP en cross-origin: las imágenes de /uploads
